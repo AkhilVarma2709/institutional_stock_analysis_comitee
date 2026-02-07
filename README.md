@@ -1,55 +1,90 @@
-# InstitutionalStockAnalysisCommittee Crew
+# Institutional Stock Analysis Committee
 
-Welcome to the InstitutionalStockAnalysisCommittee Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+## Overview
+The **Institutional Stock Analysis Committee** is a sophisticated multi-agent AI system engaged in deep-dive fundamental and geopolitical analysis for stock investment. Powered by [crewAI](https://crewai.com), this project simulates a high-level hedge fund investment committee where specialized agents collaborate to produce a comprehensive **Investment Dossier**.
+
+Unlike simple summarization tools, this crew employs distinct personas—from a cynical forensic accountant to a geopolitical strategist—to rigorously debate and analyze a specific stock ticker (`stock_ticker`) before reaching a final Buy/Sell/Hold recommendation.
+
+## The Crew (Agents)
+The system is composed of five specialized agents, each with a unique perspective and mandate:
+
+1.  **Senior Geopolitical Strategist**:
+    *   **Role**: Investigates global political risks, trade wars, sanctions, and supply chain vulnerabilities.
+    *   **Focus**: Locates manufacturing hubs, analyzes exposure to geopolitical friction (e.g., US/China trade restrictions), and assesses raw material security.
+    *   **Output**: Geopolitical Risk Matrix.
+
+2.  **Chief Macroeconomist**:
+    *   **Role**: Analyzes the broader economic environment.
+    *   **Focus**: Interest rates, inflation trends, GDP growth, and sector rotation. Determines if the "macro tide" is rising or falling for the specific industry.
+    *   **Output**: Macro Impact Report.
+
+3.  **Forensic Accountant**:
+    *   **Role**: Audits the financial health of the company with a skeptical eye.
+    *   **Focus**: Free Cash Flow, Debt-to-Equity ratios, Profit Margins, and Insider Trading activity. Looks for red flags and discrepancies.
+    *   **Output**: Financial Health Scorecard.
+
+4.  **Competitive Intelligence Officer**:
+    *   **Role**: Maps the competitive landscape and threats.
+    *   **Focus**: Competitor analysis, patent filings, disruptive technologies, and market share shifts. Identifies the "Moat" and existential threats.
+    *   **Output**: Competitive Landscape Analysis.
+
+5.  **Chief Investment Officer (CIO)**:
+    *   **Role**: The decision-maker.
+    *   **Focus**: Synthesizes all reports into a single, cohesive narrative. Weighs risks vs. rewards to make the final call.
+    *   **Output**: The Final **Investment Dossier** (Buy/Sell/Hold).
+
+## Prerequisites
+-   **Python**: >=3.10 <3.14
+-   **UV**: Recommended for dependency management (or pip).
+-   **API Keys**:
+    -   `OPENAI_API_KEY`: For the LLM (default: gpt-4o-mini).
+    -   `SERPLY_API_KEY`: For web search capabilities (used by research agents).
 
 ## Installation
 
-Ensure you have Python >=3.10 <3.14 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
+1.  **Install UV** (if not already installed):
+    ```bash
+    pip install uv
+    ```
 
-First, if you haven't already, install uv:
+2.  **Install Dependencies**:
+    Navigate to the project root and run:
+    ```bash
+    crewai install
+    ```
 
-```bash
-pip install uv
-```
+3.  **Configure Environment**:
+    Create a `.env` file in the root directory and add your keys:
+    ```env
+    OPENAI_API_KEY=your_openai_key_here
+    SERPLY_API_KEY=your_serply_key_here
+    ```
 
-Next, navigate to your project directory and install the dependencies:
+## Usage
 
-(Optional) Lock the dependencies and install them by using the CLI command:
-```bash
-crewai install
-```
-### Customizing
+To run the crew and analyze a stock:
 
-**Add your `OPENAI_API_KEY` into the `.env` file**
+1.  **Edit the Input**:
+    Open `src/institutional_stock_analysis_committee/main.py` and update the `stock_ticker` in the `inputs` dictionary:
+    ```python
+    def run():
+        inputs = {
+            'stock_ticker': 'NVDA' # Example: NVIDIA
+        }
+        InstitutionalStockAnalysisCommitteeCrew().crew().kickoff(inputs=inputs)
+    ```
 
-- Modify `src/institutional_stock_analysis_committee/config/agents.yaml` to define your agents
-- Modify `src/institutional_stock_analysis_committee/config/tasks.yaml` to define your tasks
-- Modify `src/institutional_stock_analysis_committee/crew.py` to add your own logic, tools and specific args
-- Modify `src/institutional_stock_analysis_committee/main.py` to add custom inputs for your agents and tasks
+2.  **Run the Crew**:
+    ```bash
+    crewai run
+    ```
 
-## Running the Project
+The agents will begin their research, and the final output will be generated as a comprehensive markdown report (the Investment Dossier).
 
-To kickstart your crew of AI agents and begin task execution, run this from the root folder of your project:
-
-```bash
-$ crewai run
-```
-
-This command initializes the institutional_stock_analysis_committee Crew, assembling the agents and assigning them tasks as defined in your configuration.
-
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
-
-## Understanding Your Crew
-
-The institutional_stock_analysis_committee Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+## Customization
+-   **Agents**: Modify `src/institutional_stock_analysis_committee/config/agents.yaml` to tweak agent personas or goals.
+-   **Tasks**: Modify `src/institutional_stock_analysis_committee/config/tasks.yaml` to change the specific questions the agents ask.
+-   **Logic**: Update `src/institutional_stock_analysis_committee/crew.py` to change the LLM model, add new tools, or adjust the process (e.g., from sequential to hierarchical).
 
 ## Support
-
-For support, questions, or feedback regarding the InstitutionalStockAnalysisCommittee Crew or crewAI.
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
-
-Let's create wonders together with the power and simplicity of crewAI.
-# stocks_consultant
+For support with CrewAI, visit the [official documentation](https://docs.crewai.com).
