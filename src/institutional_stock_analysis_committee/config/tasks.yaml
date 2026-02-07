@@ -1,0 +1,59 @@
+---
+conduct_geopolitical_risk_assessment:
+  description: "Conduct a deep geopolitical risk assessment for {stock_ticker}. \n1.
+    Identify where their manufacturing hubs are located (e.g., Taiwan, China, Vietnam).
+    Are these regions at risk of conflict?\n2. Analyze exposure to US/China trade
+    restrictions or chip bans.\n3. Investigate raw material supply chains (e.g., Lithium,
+    Cobalt, Silicon) and political stability in those regions.\n**Output must be a
+    \"Geopolitical Risk Matrix\" highlighting High, Medium, and Low risks.**"
+  expected_output: A detailed report on geopolitical friction points and supply chain
+    vulnerabilities specific to the company.
+  agent: senior_geopolitical_strategist
+analyze_macroeconomic_impact:
+  description: |-
+    Analyze the current macroeconomic cycle impact on {stock_ticker}.
+    1. How does the current Interest Rate environment affect their cost of capital?
+    2. Is their product "Discretionary" or "Essential"? How does current consumer sentiment affect them?
+    3. Are institutional investors rotating INTO or OUT OF this specific sector right now?
+  expected_output: A Macro Impact Report analyzing interest rates, inflation, and
+    sector rotation trends.
+  agent: chief_macroeconomist
+perform_financial_deep_dive:
+  description: |-
+    Perform a deep dive into {stock_ticker}'s financials.
+    1. Report the latest Revenue Growth, Net Income, and Profit Margins.
+    2. **CRITICAL:** Analyze the Debt load. Can they survive high interest rates?
+    3. Look for recent Insider Buying or Selling. What are the executives doing with their own money?
+  expected_output: A Financial Health Scorecard focusing on solvency, profitability,
+    and insider sentiment.
+  agent: forensic_accountant
+analyze_competitive_landscape:
+  description: |-
+    Analyze the "Moat" and Competitive Threats.
+    1. Who are the top 3 competitors? Are they innovating faster?
+    2. Is there a "Disruptive Technology" (like a new AI model or battery tech) that could make {stock_ticker}'s product obsolete in 2 years?
+    3. What is the "Bull Case" and the "Bear Case" regarding their product lineup?
+  expected_output: A Competitive Landscape Analysis identifying the strongest threats
+    to the business.
+  agent: competitive_intelligence_officer
+create_investment_dossier:
+  description: |-
+    **THIS IS THE FINAL DELIVERABLE.**
+    Read the reports from the Geopolitical Strategist, Macroeconomist, Accountant, and Intelligence Officer.
+    Synthesize them into a comprehensive **Investment Dossier for {stock_ticker}**.
+
+    **The Report Format MUST be:**
+    1.  **Executive Summary:** A 3-sentence TL;DR of the investment thesis.
+    2.  **The "Geopolitical & Macro" Factor:** A detailed analysis of the external world (Wars, Rates, Trade) and how it helps/hurts the stock.
+    3.  **The "Fundamental & Competitive" Factor:** The internal health and market position of the company.
+    4.  **The Risk Matrix:** A bulleted list of the top 3 existential risks to the trade.
+    5.  **Final Recommendation:** A clear BUY, SELL, or HOLD rating with a "Confidence Score" (0-100%).
+    6.  **Time Horizon:** Should this be held for 1 week, 1 month, or 1 year?
+  expected_output: A professional, well-formatted Markdown report containing the full
+    Investment Dossier.
+  agent: chief_investment_officer_cio
+  context:
+  - conduct_geopolitical_risk_assessment
+  - analyze_macroeconomic_impact
+  - perform_financial_deep_dive
+  - analyze_competitive_landscape
